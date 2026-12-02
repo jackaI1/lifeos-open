@@ -15,9 +15,8 @@ npm run privacy
 ```
 
 The tests cover storage, API requests, backup/restore, revisions, configuration
-and controlled assistant responses. CI runs the service tests against SQLite and
-PostgreSQL. [Database notes](postgresql.md) explain the separate PostgreSQL test
-configuration. These tests do not establish the quality of a live provider.
+and controlled assistant responses. These tests do not establish the quality of
+a live provider.
 
 ## Browser checks
 

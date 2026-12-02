@@ -126,32 +126,6 @@ The command refuses to overwrite an existing database. Set `LIFEOS_DATABASE` to
 the restored path before the next start. `backup.json` is an operator-created
 export, not a bundled fixture.
 
-### Run with Docker
-
-No Node.js install is needed; Docker with Compose v2 is enough:
-
-```sh
-docker compose up --build
-```
-
-Open `http://127.0.0.1:8787`. The image is a multi-stage build (esbuild bundle,
-then a slim `node:24-bookworm-slim` runtime that runs as the non-root `node`
-user with a healthcheck on `/api/health`). The SQLite database lives in the
-named volume `lifeos-data` at `/data`, so records survive `docker compose down`;
-`docker compose down -v` deletes them. The port is published on loopback only.
-Tagged releases are published as `ghcr.io/jackai1/lifeos-open`:
-
-```sh
-docker run --rm -p 127.0.0.1:8787:8787 -v lifeos-data:/data ghcr.io/jackai1/lifeos-open:latest
-```
-
-The optional Postgres service stays on the internal network. Set `DATABASE_URL`
-and follow the [PostgreSQL compose startup steps](../docs/postgresql.md#docker-compose)
-to use it. Container settings:
-`LIFEOS_BIND_HOST` sets the listening interface (default `127.0.0.1`; the image
-sets `0.0.0.0` so port publishing works). Host and container port must match,
-because the server rejects requests whose Host header is not its loopback origin.
-
 ### Configuration
 
 The defaults are for local exploration. Configuration names and placeholders
@@ -160,9 +134,7 @@ are documented in [`.env.example`](../.env.example); `.env` is optional and igno
 | Setting | Default | Effect |
 | --- | --- | --- |
 | `PORT` | `8787` | Loopback port |
-| `LIFEOS_BIND_HOST` | `127.0.0.1` | Listening interface (`0.0.0.0` in the Docker image) |
 | `LIFEOS_DATABASE` | `.local/workspace.sqlite` | SQLite path |
-| `DATABASE_URL` | unset | PostgreSQL URL; takes precedence over the SQLite path |
 | `DEMO_SEED` | `true` | Seed only a new database |
 | `AUTH_MODE` | `demo` | Demo, token-protected `local`, or Google OAuth |
 | `LOCAL_ACCESS_TOKEN` | unset | Local mode requires at least 24 characters |
@@ -170,6 +142,8 @@ are documented in [`.env.example`](../.env.example); `.env` is optional and igno
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | unset | Compatible provider connection |
 | `LLM_MODELS` | unset | Additional comma-separated model choices |
 | `GOOGLE_MODE` | `local` | `real` opts into configured Google file operations |
+| `WHISPER_PYTHON` | unset | Python with faster-whisper for [local transcription](whisper.md) |
+| `RAG_MODE` | unset | `local` turns on [saved-text answers](retrieval.md) |
 
 For an empty workspace use a new database path, `DEMO_SEED=false`,
 `AUTH_MODE=local` and your own token. Existing data requires an intentional
@@ -220,8 +194,6 @@ demo/                       authored fictional scenarios
 test/                       unit/API tests and end-to-end specs
 tools/                      build, privacy, restore and browser harnesses
 docs/                       screen/route inventories and fictional screenshots
-Dockerfile, docker-compose.yml  container image, non-root runtime and persistent volume
-.github/workflows/docker.yml  PR image build, smoke test, Trivy scan, GHCR publish on tags
 THIRD_PARTY_NOTICES.md        dependency and bundled-asset terms
 ```
 ## Limitations and known issues
