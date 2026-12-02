@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 import {runCloudWorker} from '../src/runtime/cloud-worker.mjs';
 import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';

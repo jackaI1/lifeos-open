@@ -46,7 +46,7 @@ test('untouched old training and devotional fixtures upgrade without changing co
  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM _demo_seed_originals WHERE kind IN ('training','training-source','devotional')").first()).n,3);
 }));
 test('deleted examples stay deleted when a previous demo is upgraded',async()=>{
- const {createService}=await import('./helpers/service.mjs');
+ const {createService}=await import('../src/local/service.ts');
  const app=await createService({database:':memory:',origin:'http://127.0.0.1:18749',now});
  try{
   const session=await(await app.fetch(new Request(app.origin+'/api/session'))).json();
@@ -67,7 +67,7 @@ test('an older demo gets a new example study block relative to its upgrade day',
 }));
 
 test('task planning edits survive bootstrap refresh and a later demo seed upgrade',async()=>{
- const {createService}=await import('./helpers/service.mjs');
+ const {createService}=await import('../src/local/service.ts');
  const app=await createService({database:':memory:',origin:'http://127.0.0.1:18749',env:{DEMO_CLOCK:now.toISOString()}});
  try{
   const session=await(await app.fetch(new Request(app.origin+'/api/session'))).json();

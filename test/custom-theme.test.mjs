@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {customPalette,contrastRatio,validateCustomTheme} from '../public/custom-theme.js';
 import {recordData} from '../src/server/validation.mjs';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 const custom={base:'midnight',name:'Custom',primary:'#7FA6F5',display:'#fafafa',chassis:'#eeeeee'};
 test('custom colours correct text contrast on display, chassis and primary',()=>{
  for(const bg of ['#ffffff','#777777','#000000','#ff00ff','#808000']){

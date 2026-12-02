@@ -18,13 +18,8 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "exclude": ["integrations/azure-feed", "integrations/payments"],
   "include": [
     "src/local/**/*.ts",
-    "src/voice/**/*.ts",
-    "src/mcp/**/*.ts",
-    "src/hosted/**/*.ts",
-    "src/analytics/**/*.ts",
-    "integrations/**/*.ts"
+    "src/hosted/**/*.ts"
   ]
 }

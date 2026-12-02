@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LocalDatabase} from '../src/local/database.ts';
 import {makeWorkspace} from '../src/local/workspace.ts';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 
 test('SQLite D1 compatibility rolls a failed batch back', async()=>{
  const db=new LocalDatabase(':memory:');

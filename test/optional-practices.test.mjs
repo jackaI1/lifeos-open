@@ -5,7 +5,7 @@ import {routesFor} from '../public/routes.js';
 import {scenarioRecords} from '../demo/scenarios.mjs';
 import {LocalDatabase} from '../src/local/database.ts';
 import {makeWorkspace} from '../src/local/workspace.ts';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 import {RecordPlan} from '../src/cloud/plan.mjs';
 import {scheduleTick} from '../src/runtime/schedule.mjs';
 

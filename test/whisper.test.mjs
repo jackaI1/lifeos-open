@@ -9,9 +9,8 @@ import {buildWhisperTranscript} from '../src/local/whisper-transcript.mjs';
 import {nearestTranscriptNote, transcriptSeekSeconds} from '../public/lecture-transcript.js';
 
 const lectureId = 'demo-lecture-feedback', origin = 'http://127.0.0.1:18745';
-async function fixture(backend = 'sqlite') {
-  const {openTestDatabase} = await import('./helpers/database.mjs');
-  const app = await createService({storage: await openTestDatabase(backend), origin, env: {}});
+async function fixture() {
+  const app = await createService({database: ':memory:', origin, env: {}});
   const session = await (await app.fetch(new Request(origin + '/api/session'))).json();
   const lectures = await (await app.fetch(new Request(origin + '/api/lectures?course=demo-course-design'))).json();
   const id = lectures.items[0].id;
@@ -146,8 +145,8 @@ test('missing Python reports a setup error and releases the subprocess handle', 
   await assert.rejects(pythonWhisper('/does-not-exist/lifeos-python', 'tiny.en')('/does-not-exist/input.json', '/does-not-exist/output.json', new AbortController().signal));
 });
 
-for (const backend of ['sqlite', ...(process.env.TEST_DATABASE_URL ? ['postgres'] : [])]) test('transcription request/worker contract on ' + backend, async () => {
-  const f = await fixture(backend), worker = createWhisperWorker(f.app.db, {python: 'unused', infer: fakeInfer});
+test('transcription request/worker contract', async () => {
+  const f = await fixture(), worker = createWhisperWorker(f.app.db, {python: 'unused', infer: fakeInfer});
   try {
     assert.equal((await f.request()).status, 200);await worker.kick();
     const state = await f.state();assert.equal(state.transcription.job.status, 'completed', state.transcription.job.error);

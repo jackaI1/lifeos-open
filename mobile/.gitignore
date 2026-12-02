@@ -1,6 +1,0 @@
-.expo/
-dist/
-coverage/
-ios/
-android/
-*.tsbuildinfo

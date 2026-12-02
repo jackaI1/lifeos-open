@@ -28,29 +28,3 @@ wrangler.jsonc
 wrangler.toml
 .dev.vars
 .wrangler/
-
-# Local Azure settings and operator-owned deployment parameters
-**/local.settings.json
-integrations/azure-feed/infra/*.bicepparam
-integrations/azure-feed/infra/*.parameters.json
-.next/
-
-# Disposable study-service environments and checks
-.venv/
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-*.tsbuildinfo
-.aws-sam/
-*.egg-info/
-**/bin/
-**/obj/
-**/.terraform/
-*.tfstate*
-*.tfplan
-infra/publisher/publisher.zip
-services/shift-search/evaluation.json
-services/fhir/bootstrap
-services/fhir/function.zip
-services/fhir/output/
-perf/jmeter/results/

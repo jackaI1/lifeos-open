@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {createService} from './helpers/service.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {createService} from '../src/local/service.ts';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';
 async function fixture(fn,options={}){const app=await createService({database:':memory:',origin:'http://127.0.0.1:18744',...options});try{const session=await(await app.fetch(new Request(app.origin+'/api/session'))).json();const request=async(path,{method='GET',body,csrf=session.csrf,origin=app.origin}={})=>{const r=await app.fetch(new Request(app.origin+path,{method,headers:{'content-type':'application/json',origin,'x-lifeos-csrf':csrf},body:body===undefined?undefined:JSON.stringify(body)}));return {status:r.status,data:r.status===204?null:await r.json()};};await fn({app,request,session});}finally{await app.close();}}
 const mid=()=>crypto.randomUUID();

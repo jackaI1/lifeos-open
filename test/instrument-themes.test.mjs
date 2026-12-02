@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recordData} from '../src/server/validation.mjs';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 const ids=['graphite','midnight','desk','aluminium','handheld','field','cassette','calculator','platinum','nightdrive'];
 for(const theme of ids)test('settings accepts Instrument theme '+theme,()=>assert.equal(recordData('settings',{theme}).theme,theme));
 test('settings rejects invalid theme values',()=>{for(const theme of ['unknown','Graphite','',null,5,{},'__proto__'])assert.throws(()=>recordData('settings',{theme}));});
