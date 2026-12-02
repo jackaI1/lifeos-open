@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {demoAssistantOptions,demoAssistantAnswer} from '../public/demo-assistant.js';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 // The demo calendar repeats by weekday; pin a weekday so these checks do not depend on the day they run.
 const DEMO_WEEKDAY='2026-11-11T15:00:00Z';
 test('each assistant has distinct ready-to-send examples',()=>{

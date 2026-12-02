@@ -111,7 +111,3 @@ stops the owning LifeOS server and its child. No detached daemon or polling
 timer is installed. A crash lease expires after 61 minutes; the next startup
 or successful write recovers expired work. A failed model setup surfaces a
 setup/retry message without logging private audio or transcription text.
-
-The optional Python setup is separate from the default Docker image; a custom
-container must install the locked Python dependencies and supply cached weights
-to enable this feature there.

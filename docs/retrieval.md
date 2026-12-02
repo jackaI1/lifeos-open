@@ -146,7 +146,7 @@ npm run privacy
 
 Twelve retrieval checks cover chunk coverage/overlap, cosine ranking, persistence,
 cache reuse, edits/deletion, failed refreshes, model changes, course filtering,
-invalid citations, failed initialization cleanup, offline inference, compatible and Azure chat transports and the
+invalid citations, failed initialization cleanup, offline inference, the compatible chat transport and the
 no-match path. The browser check types questions in desktop and phone layouts,
 checks visible citations and abstention, preserves the finance demo, and closes
 its server and browser in `finally` with process/port evidence. The full suite

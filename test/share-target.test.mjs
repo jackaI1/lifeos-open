@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 import {cleanLearningNote} from '../src/cloud/learning-notes.mjs';
 import {safeSharedUrl, sharedText, sharedTitle, studyNoteData} from '../public/share-target.js';
 

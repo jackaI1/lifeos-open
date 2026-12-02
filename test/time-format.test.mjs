@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as ui from '../public/ui.js';
 import * as preferences from '../public/workspace-preferences.js';
 import {recordData} from '../src/server/validation.mjs';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 import {timeValue,replaceTime} from '../public/schedule-edit.js';
 import {formatTimer} from '../public/task-time.js';
 

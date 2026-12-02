@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createService} from './helpers/service.mjs';
+import {createService} from '../src/local/service.ts';
 import {importCalendarSnapshot,currentTermWindow} from '../src/integrations/jobs.mjs';
 import {buildCoopProfile,buildCoopDraftPrompt} from '../src/integrations/coop.mjs';
 import {createHash} from 'node:crypto';

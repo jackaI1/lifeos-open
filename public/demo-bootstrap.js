@@ -4,15 +4,10 @@ import {createBrowserWorkspace} from './vendor/browser-demo/client.mjs';
 // Local persistence is established before any app module can recover a draft.
 window.__LIFEOS_BROWSER_DEMO__=true;
 const workspace=createBrowserWorkspace(),nativeFetch=window.fetch.bind(window);
-// The public demo keeps experiment counts locally; optional Google reporting is separate.
-// Capture real localStorage before workspace scoping. Measurement failures never block the app.
-let analytics=null;
-try{analytics=(await import('./vendor/analytics.mjs')).startAnalytics(window,window.localStorage,{experiments:true});}catch{analytics=null;}
 try{
  await workspace.ready;
  installDemoStorage(window,'lifeos-browser-local-workspace-v1'.padEnd(43,'_'));
  window.fetch=browserFetch(workspace,{origin:location.origin,network:nativeFetch});
- if(analytics)window.fetch=analytics.wrapFetch(window.fetch,nativeFetch);
  navigator.serviceWorker.addEventListener('message',event=>{
   if(event.source!==navigator.serviceWorker.controller||event.data?.type!=='lifeos-local-api'||!event.ports[0])return;
   const port=event.ports[0];
